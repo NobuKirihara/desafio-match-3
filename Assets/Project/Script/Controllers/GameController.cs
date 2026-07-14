@@ -14,6 +14,10 @@ namespace Gazeus.DesafioMatch3.Controllers
         [SerializeField] private int _boardHeight = 10;
         [SerializeField] private int _boardWidth = 10;
 
+        public static GameController Instance { get; private set; }
+        public GameObject _particlePrefab;         // Efeito normal (3 peças)
+        public GameObject _bigMatchParticlePrefab; // Efeito especial (4+ peças)
+
         private GameService _gameService;
         private bool _isAnimating;
         private int _selectedX = -1;
@@ -24,6 +28,14 @@ namespace Gazeus.DesafioMatch3.Controllers
         {
             _gameService = new GameService();
             _boardView.TileClicked += OnTileClick;
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+            else
+            {
+                Destroy(gameObject); // Evita duplicatas se você recarregar a cena
+            }
         }
 
         private void OnDestroy()

@@ -3,7 +3,12 @@ guid: 798450fb7fe04d348a5c6925c8045d26
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - _boardContainer: {instanceID: 0}
+  - _tilePrefabRepository: {instanceID: 0}
+  - _tileSpotPrefab: {instanceID: 0}
+  - _particlePrefab: {fileID: 6930704647336529523, guid: 2c7fa4f15c1cf5e489e70d27b73a9127, type: 3}
+  - _bigMatchParticlePrefab: {fileID: 4251900760150796027, guid: 3eb34440e1f52444e9086e73c72d1f55, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

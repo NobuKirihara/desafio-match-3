@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using Gazeus.DesafioMatch3.Models;
 using Gazeus.DesafioMatch3.ScriptableObjects;
+using Gazeus.DesafioMatch3.Controllers;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -69,6 +70,7 @@ namespace Gazeus.DesafioMatch3.Views
                 _tiles[position.y][position.x] = tile;
 
                 tile.transform.localScale = Vector2.zero;
+                sequence.AppendInterval(0.2f);
                 sequence.Join(tile.transform.DOScale(1.0f, 0.2f));
             }
 
@@ -77,10 +79,29 @@ namespace Gazeus.DesafioMatch3.Views
 
         public Tween DestroyTiles(List<Vector2Int> matchedPosition)
         {
+            // Busca os prefabs diretamente do GameController na cena
+            GameObject particleToUse = matchedPosition.Count >= 4 
+                ? GameController.Instance._bigMatchParticlePrefab
+                : GameController.Instance._particlePrefab;
+
             for (int i = 0; i < matchedPosition.Count; i++)
             {
                 Vector2Int position = matchedPosition[i];
-                Destroy(_tiles[position.y][position.x]);
+                var tile = _tiles[position.y][position.x];
+                Vector3 spawnPosition = (Vector3)tile.transform.position;
+                if (particleToUse != null)
+                {
+                    // O quarto parâmetro define quem será o pai do objeto na hierarquia.
+                    // Isso garante que a partícula sofra as mesmas escalas responsivas do Canvas.
+                    GameObject spawnedParticle = Instantiate(particleToUse, spawnPosition, Quaternion.identity, tile.transform.parent);
+
+                    // Garantir que a escala Z não fique achatada pelo Canvas (opcional, mas recomendado para partículas 3D no Canvas 2D)
+                    spawnedParticle.transform.localScale = Vector3.one;
+
+                    Destroy(spawnedParticle, 2f);
+                }
+                tile.transform.DOScale(Vector3.zero, 0.3f).SetEase(Ease.InBack);
+                Destroy(tile.gameObject, 0.3f);
                 _tiles[position.y][position.x] = null;
             }
 
@@ -108,7 +129,7 @@ namespace Gazeus.DesafioMatch3.Views
                 Vector2Int to = movedTileInfo.To;
 
                 sequence.Join(_tileSpots[to.y][to.x].AnimatedSetTile(_tiles[from.y][from.x]));
-
+   
                 tiles[to.y][to.x] = _tiles[from.y][from.x];
             }
 
