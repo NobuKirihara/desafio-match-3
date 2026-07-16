@@ -15,8 +15,9 @@ namespace Gazeus.DesafioMatch3.Controllers
         [SerializeField] private int _boardWidth = 10;
 
         public static GameController Instance { get; private set; }
-        public GameObject _particlePrefab;         // Efeito normal (3 peças)
-        public GameObject _bigMatchParticlePrefab; // Efeito especial (4+ peças)
+        public GameObject _particlePrefab;         // Efeito normal 3 peças
+        public GameObject _bigMatchParticlePrefab; // Efeito especial 4+ peças
+        public Material Material;
 
         private GameService _gameService;
         private bool _isAnimating;

@@ -79,8 +79,12 @@ namespace Gazeus.DesafioMatch3.Views
 
         public Tween DestroyTiles(List<Vector2Int> matchedPosition)
         {
-            // Busca os prefabs diretamente do GameController 
-            GameObject particleToUse = matchedPosition.Count >= 4 
+            float destroyDelay = 0.8f;
+
+            // Define se é um match 3 peças
+            bool isStandardMatch = matchedPosition.Count == 3;
+
+            GameObject particleToUse = matchedPosition.Count >= 4
                 ? GameController.Instance._bigMatchParticlePrefab
                 : GameController.Instance._particlePrefab;
 
@@ -88,21 +92,35 @@ namespace Gazeus.DesafioMatch3.Views
             {
                 Vector2Int position = matchedPosition[i];
                 var tile = _tiles[position.y][position.x];
+
                 Vector3 spawnPosition = (Vector3)tile.transform.position;
+
+                // Instancia partícula
                 if (particleToUse != null)
-                {                  
-                    // Isso faz com que as partículas fiquem responsivas com o Canvas.
+                {
                     GameObject spawnedParticle = Instantiate(particleToUse, spawnPosition, Quaternion.identity, tile.transform.parent);
                     spawnedParticle.transform.localScale = Vector3.one;
-
                     Destroy(spawnedParticle, 2f);
                 }
-                tile.transform.DOScale(Vector3.zero, 0.3f).SetEase(Ease.InBack);
-                Destroy(tile.gameObject, 0.3f);
+
+                // Anima propriedade do material
+                Image tileImage = tile.GetComponent<Image>();
+                if (tileImage != null)
+                {
+                    if (isStandardMatch && GameController.Instance.Material != null)
+                    {
+                        tileImage.material = new Material(GameController.Instance.Material);
+                        tileImage.material.DOFloat(0.05f, "_EdgeWidth", destroyDelay).SetEase(Ease.OutQuad);
+                    }
+                }
+                // Transform para escala
+                tile.transform.DOScale(Vector3.zero, destroyDelay).SetEase(Ease.InBack);
+
+                Destroy(tile.gameObject, destroyDelay);
                 _tiles[position.y][position.x] = null;
             }
 
-            return DOVirtual.DelayedCall(0.2f, () => { });
+            return DOVirtual.DelayedCall(destroyDelay, () => { });
         }
 
         public Tween MoveTiles(List<MovedTileInfo> movedTiles)
