@@ -79,7 +79,7 @@ namespace Gazeus.DesafioMatch3.Views
 
         public Tween DestroyTiles(List<Vector2Int> matchedPosition)
         {
-            // Busca os prefabs diretamente do GameController na cena
+            // Busca os prefabs diretamente do GameController 
             GameObject particleToUse = matchedPosition.Count >= 4 
                 ? GameController.Instance._bigMatchParticlePrefab
                 : GameController.Instance._particlePrefab;
@@ -90,12 +90,9 @@ namespace Gazeus.DesafioMatch3.Views
                 var tile = _tiles[position.y][position.x];
                 Vector3 spawnPosition = (Vector3)tile.transform.position;
                 if (particleToUse != null)
-                {
-                    // O quarto parâmetro define quem será o pai do objeto na hierarquia.
-                    // Isso garante que a partícula sofra as mesmas escalas responsivas do Canvas.
+                {                  
+                    // Isso faz com que as partículas fiquem responsivas com o Canvas.
                     GameObject spawnedParticle = Instantiate(particleToUse, spawnPosition, Quaternion.identity, tile.transform.parent);
-
-                    // Garantir que a escala Z não fique achatada pelo Canvas (opcional, mas recomendado para partículas 3D no Canvas 2D)
                     spawnedParticle.transform.localScale = Vector3.one;
 
                     Destroy(spawnedParticle, 2f);
