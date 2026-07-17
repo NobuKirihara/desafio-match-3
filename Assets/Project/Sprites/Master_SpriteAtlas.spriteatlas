@@ -6,7 +6,7 @@ SpriteAtlas:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Atlas_Game
+  m_Name: Master_SpriteAtlas
   m_EditorData:
     serializedVersion: 2
     textureSettings:
@@ -39,7 +39,7 @@ SpriteAtlas:
       padding: 8
       blockOffset: 1
       allowAlphaSplitting: 0
-      enableRotation: 1
+      enableRotation: 0
       enableTightPacking: 0
       enableAlphaDilation: 1
     secondaryTextureSettings: {}
@@ -61,6 +61,16 @@ SpriteAtlas:
     - {fileID: 2800000, guid: 35383b9a7775ab64ab1264f0ed5a6f44, type: 3}
     - {fileID: 2800000, guid: d8e858b67b53f844fb44ce1c4a575b7d, type: 3}
     - {fileID: 2800000, guid: 0079702d630fd9242a5913f37064a45a, type: 3}
+    - {fileID: 2800000, guid: b6b5cc096d222d64eb434c882478222e, type: 3}
+    - {fileID: 2800000, guid: 7f221a2efb03036429b23e6e78fe52d5, type: 3}
+    - {fileID: 2800000, guid: 892deaf2e1ee28e4cafd18112f565635, type: 3}
+    - {fileID: 2800000, guid: 97afafdee5c32ba4fb604191d1a3ec1b, type: 3}
+    - {fileID: 2800000, guid: b27bcf37600cca24196520251965a496, type: 3}
+    - {fileID: 2800000, guid: 59e3f7d58b2993f45a59ac60debc6b5c, type: 3}
+    - {fileID: 2800000, guid: 3db81a0d3b09a0e4497451a2c5024d5b, type: 3}
+    - {fileID: 2800000, guid: a4bce2a3b978d704b899a088c365a615, type: 3}
+    - {fileID: 2800000, guid: fd55961e71b15c9479aeadb8113d473d, type: 3}
+    - {fileID: 2800000, guid: 5c4d56f1335899d4ea6946abcabfbb17, type: 3}
     bindAsDefault: 0
     isAtlasV2: 0
     cachedData: {fileID: 0}
@@ -70,13 +80,23 @@ SpriteAtlas:
     - 547de3c1116295549bc30229fdee7695: -136184085865878941
     - 547de3c1116295549bc30229fdee7695: 557172945846839768
     - 547de3c1116295549bc30229fdee7695: 8794047237219743919
+    - 5c4d56f1335899d4ea6946abcabfbb17: 21300000
+    - 892deaf2e1ee28e4cafd18112f565635: 21300000
+    - a4bce2a3b978d704b899a088c365a615: 21300000
     - 62fc64a42ee3738488d0da4821721333: 6732142637249454558
     - 62fc64a42ee3738488d0da4821721333: -6966349390361796861
     - 62fc64a42ee3738488d0da4821721333: 5434166077990589451
     - 62fc64a42ee3738488d0da4821721333: -6644608153087188561
     - 62fc64a42ee3738488d0da4821721333: 3840270328638226517
+    - 59e3f7d58b2993f45a59ac60debc6b5c: -2520305916564400055
     - d8e858b67b53f844fb44ce1c4a575b7d: 21300000
+    - b27bcf37600cca24196520251965a496: 21300000
+    - b27bcf37600cca24196520251965a496: 21300002
+    - b27bcf37600cca24196520251965a496: 21300004
+    - b27bcf37600cca24196520251965a496: 21300006
+    - b6b5cc096d222d64eb434c882478222e: 21300000
     - 35383b9a7775ab64ab1264f0ed5a6f44: 1465151531507457014
+    - 3db81a0d3b09a0e4497451a2c5024d5b: 21300000
     - db659c0d0f8204b48a4922f04c0ae983: 6542025840841233918
     - db659c0d0f8204b48a4922f04c0ae983: -2716879659081310447
     - db659c0d0f8204b48a4922f04c0ae983: -2394328594451275970
@@ -89,6 +109,12 @@ SpriteAtlas:
     - db659c0d0f8204b48a4922f04c0ae983: 4457390896181193405
     - db659c0d0f8204b48a4922f04c0ae983: 6914032438308487581
     - 0079702d630fd9242a5913f37064a45a: 21300000
+    - fd55961e71b15c9479aeadb8113d473d: 21300000
+    - 7f221a2efb03036429b23e6e78fe52d5: 21300006
+    - 7f221a2efb03036429b23e6e78fe52d5: 21300004
+    - 7f221a2efb03036429b23e6e78fe52d5: 21300002
+    - 7f221a2efb03036429b23e6e78fe52d5: 21300000
+    - 97afafdee5c32ba4fb604191d1a3ec1b: -8909827955965795301
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: -2852051718000784454, guid: 547de3c1116295549bc30229fdee7695, type: 3}
@@ -96,13 +122,23 @@ SpriteAtlas:
   - {fileID: -136184085865878941, guid: 547de3c1116295549bc30229fdee7695, type: 3}
   - {fileID: 557172945846839768, guid: 547de3c1116295549bc30229fdee7695, type: 3}
   - {fileID: 8794047237219743919, guid: 547de3c1116295549bc30229fdee7695, type: 3}
+  - {fileID: 21300000, guid: 5c4d56f1335899d4ea6946abcabfbb17, type: 3}
+  - {fileID: 21300000, guid: 892deaf2e1ee28e4cafd18112f565635, type: 3}
+  - {fileID: 21300000, guid: a4bce2a3b978d704b899a088c365a615, type: 3}
   - {fileID: 6732142637249454558, guid: 62fc64a42ee3738488d0da4821721333, type: 3}
   - {fileID: -6966349390361796861, guid: 62fc64a42ee3738488d0da4821721333, type: 3}
   - {fileID: 5434166077990589451, guid: 62fc64a42ee3738488d0da4821721333, type: 3}
   - {fileID: -6644608153087188561, guid: 62fc64a42ee3738488d0da4821721333, type: 3}
   - {fileID: 3840270328638226517, guid: 62fc64a42ee3738488d0da4821721333, type: 3}
+  - {fileID: -2520305916564400055, guid: 59e3f7d58b2993f45a59ac60debc6b5c, type: 3}
   - {fileID: 21300000, guid: d8e858b67b53f844fb44ce1c4a575b7d, type: 3}
+  - {fileID: 21300000, guid: b27bcf37600cca24196520251965a496, type: 3}
+  - {fileID: 21300002, guid: b27bcf37600cca24196520251965a496, type: 3}
+  - {fileID: 21300004, guid: b27bcf37600cca24196520251965a496, type: 3}
+  - {fileID: 21300006, guid: b27bcf37600cca24196520251965a496, type: 3}
+  - {fileID: 21300000, guid: b6b5cc096d222d64eb434c882478222e, type: 3}
   - {fileID: 1465151531507457014, guid: 35383b9a7775ab64ab1264f0ed5a6f44, type: 3}
+  - {fileID: 21300000, guid: 3db81a0d3b09a0e4497451a2c5024d5b, type: 3}
   - {fileID: 6542025840841233918, guid: db659c0d0f8204b48a4922f04c0ae983, type: 3}
   - {fileID: -2716879659081310447, guid: db659c0d0f8204b48a4922f04c0ae983, type: 3}
   - {fileID: -2394328594451275970, guid: db659c0d0f8204b48a4922f04c0ae983, type: 3}
@@ -115,19 +151,35 @@ SpriteAtlas:
   - {fileID: 4457390896181193405, guid: db659c0d0f8204b48a4922f04c0ae983, type: 3}
   - {fileID: 6914032438308487581, guid: db659c0d0f8204b48a4922f04c0ae983, type: 3}
   - {fileID: 21300000, guid: 0079702d630fd9242a5913f37064a45a, type: 3}
+  - {fileID: 21300000, guid: fd55961e71b15c9479aeadb8113d473d, type: 3}
+  - {fileID: 21300006, guid: 7f221a2efb03036429b23e6e78fe52d5, type: 3}
+  - {fileID: 21300004, guid: 7f221a2efb03036429b23e6e78fe52d5, type: 3}
+  - {fileID: 21300002, guid: 7f221a2efb03036429b23e6e78fe52d5, type: 3}
+  - {fileID: 21300000, guid: 7f221a2efb03036429b23e6e78fe52d5, type: 3}
+  - {fileID: -8909827955965795301, guid: 97afafdee5c32ba4fb604191d1a3ec1b, type: 3}
   m_PackedSpriteNamesToIndex:
   - Icons_Use_2_1
   - Icons_Use_2_0
   - Icons_Use_2_3
   - Icons_Use_2_2
   - Icons_Use_2_4
+  - T_VFX_hit22 1
+  - Flare01
+  - Snowflake 1
   - Icons_Use_4
   - Icons_Use_2
   - Icons_Use_3
   - Icons_Use_0
   - Icons_Use_1
+  - FX_Star_0
   - Sprite_Wooden_3
+  - Circle02_0
+  - Circle02_1
+  - Circle02_2
+  - Circle02_3
+  - bl_02-3
   - WoodenPLank_0
+  - FX_TX_CrossImpact
   - Icon_UI_11
   - Icon_UI_10
   - Icon_UI_4
@@ -140,6 +192,12 @@ SpriteAtlas:
   - Icon_UI_8
   - Icon_UI_9
   - Sprite_Wooden_2
+  - star_06
+  - Dust01_3
+  - Dust01_2
+  - Dust01_1
+  - Dust01_0
+  - Flare03_0
   m_RenderDataMap: {}
-  m_Tag: Atlas_Game
+  m_Tag: Master_SpriteAtlas
   m_IsVariant: 0
